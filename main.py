@@ -56,6 +56,10 @@ def catch_block_polish(line: str) -> list[str]:
         notes.append("the swallowed error must follow a successful charge")
     if line.count("load-bearing") != 1:
         notes.append("say load-bearing once; repetition weakens the confession")
+    if "empty catch block" not in line.split(":")[0]:
+        notes.append("the culprit is named before the colon, up front")
+    if line.count("every") != 2:
+        notes.append("every charge, every card: the stakes stay symmetrical")
     return notes
 
 
