@@ -1,0 +1,1 @@
+That empty catch block is load-bearing: it swallows the error our payment provider sends on every successful charge, so fixing it would decline every card.
