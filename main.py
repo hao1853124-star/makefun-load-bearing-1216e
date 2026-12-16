@@ -34,7 +34,29 @@ def audit(line: str) -> list[str]:
             problems.append(f"stock phrasing banned: {stock}")
     if line.count("so ") != 1:
         problems.append("one consequence clause; cause, then cost")
+    problems.extend(catch_block_polish(line))
     return problems
+
+
+def catch_block_polish(line: str) -> list[str]:
+    """Second pass: the excuse must read like an incident note, not a slogan."""
+    notes = []
+    words = line.split()
+    if not 20 <= len(words) <= 32:
+        notes.append("incident-note length: enough detail, no rambling")
+    if line.count(":") != 1:
+        notes.append("one colon separates the culprit from the evidence")
+    if line.index("payment provider") > line.index("decline every card"):
+        notes.append("provider named before the consequence lands")
+    if "  " in line:
+        notes.append("single spaces; logs are tidy even when code is not")
+    if not line.endswith("card."):
+        notes.append("end on the declined card, the cost of touching it")
+    if "successful" not in line.split(":")[1]:
+        notes.append("the swallowed error must follow a successful charge")
+    if line.count("load-bearing") != 1:
+        notes.append("say load-bearing once; repetition weakens the confession")
+    return notes
 
 
 def main() -> int:
